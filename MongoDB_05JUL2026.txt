@@ -1,0 +1,184 @@
+use Datamites
+switched to db Datamites
+db["Customers"].find()
+{
+  _id: ObjectId('6a49f9eb07f87968ffb9a520'),
+  cid: 345,
+  cname: 'sam',
+  amount: 5600,
+  place: 'cbe'
+}
+db.Customers.insertOne({cid:234,cname:'ram',amount:8900,place:'cbe'})
+{
+  acknowledged: true,
+  insertedId: ObjectId('6a49fb7175e24f9a7fed8b53')
+}
+db.Customers.find()
+{
+  _id: ObjectId('6a49f9eb07f87968ffb9a520'),
+  cid: 345,
+  cname: 'sam',
+  amount: 5600,
+  place: 'cbe'
+}
+{
+  _id: ObjectId('6a49fb7175e24f9a7fed8b53'),
+  cid: 234,
+  cname: 'ram',
+  amount: 8900,
+  place: 'cbe'
+}
+db.Customers.insertMany([{cid:456,cname:'manu',amount:3400,place:'cbe'},{cid:321,cname:'raj',amount:5678,place:'vpi'}])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6a49fd5975e24f9a7fed8b54'),
+    '1': ObjectId('6a49fd5975e24f9a7fed8b55')
+  }
+}
+db.Customers.find()
+{
+  _id: ObjectId('6a49f9eb07f87968ffb9a520'),
+  cid: 345,
+  cname: 'sam',
+  amount: 5600,
+  place: 'cbe'
+}
+{
+  _id: ObjectId('6a49fb7175e24f9a7fed8b53'),
+  cid: 234,
+  cname: 'ram',
+  amount: 8900,
+  place: 'cbe'
+}
+{
+  _id: ObjectId('6a49fd5975e24f9a7fed8b54'),
+  cid: 456,
+  cname: 'manu',
+  amount: 3400,
+  place: 'cbe'
+}
+{
+  _id: ObjectId('6a49fd5975e24f9a7fed8b55'),
+  cid: 321,
+  cname: 'raj',
+  amount: 5678,
+  place: 'vpi'
+}
+db.Customers.updateOne({cid:321},{$set:{place:'cbe'}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+db.Customers.find()
+{
+  _id: ObjectId('6a49f9eb07f87968ffb9a520'),
+  cid: 345,
+  cname: 'sam',
+  amount: 5600,
+  place: 'cbe'
+}
+{
+  _id: ObjectId('6a49fb7175e24f9a7fed8b53'),
+  cid: 234,
+  cname: 'ram',
+  amount: 8900,
+  place: 'cbe'
+}
+{
+  _id: ObjectId('6a49fd5975e24f9a7fed8b54'),
+  cid: 456,
+  cname: 'manu',
+  amount: 3400,
+  place: 'cbe'
+}
+{
+  _id: ObjectId('6a49fd5975e24f9a7fed8b55'),
+  cid: 321,
+  cname: 'raj',
+  amount: 5678,
+  place: 'cbe'
+}
+db.Customers.updateMany({place:'cbe'},{$set:{pincode:641015}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 4,
+  modifiedCount: 4,
+  upsertedCount: 0
+}
+db.Customers.find()
+{
+  _id: ObjectId('6a49f9eb07f87968ffb9a520'),
+  cid: 345,
+  cname: 'sam',
+  amount: 5600,
+  place: 'cbe',
+  pincode: 641015
+}
+{
+  _id: ObjectId('6a49fb7175e24f9a7fed8b53'),
+  cid: 234,
+  cname: 'ram',
+  amount: 8900,
+  place: 'cbe',
+  pincode: 641015
+}
+{
+  _id: ObjectId('6a49fd5975e24f9a7fed8b54'),
+  cid: 456,
+  cname: 'manu',
+  amount: 3400,
+  place: 'cbe',
+  pincode: 641015
+}
+{
+  _id: ObjectId('6a49fd5975e24f9a7fed8b55'),
+  cid: 321,
+  cname: 'raj',
+  amount: 5678,
+  place: 'cbe',
+  pincode: 641015
+}
+db.Customers.deleteOne({cid:345})
+{
+  acknowledged: true,
+  deletedCount: 1
+}
+db.Customers.find()
+{
+  _id: ObjectId('6a49fb7175e24f9a7fed8b53'),
+  cid: 234,
+  cname: 'ram',
+  amount: 8900,
+  place: 'cbe',
+  pincode: 641015
+}
+{
+  _id: ObjectId('6a49fd5975e24f9a7fed8b54'),
+  cid: 456,
+  cname: 'manu',
+  amount: 3400,
+  place: 'cbe',
+  pincode: 641015
+}
+{
+  _id: ObjectId('6a49fd5975e24f9a7fed8b55'),
+  cid: 321,
+  cname: 'raj',
+  amount: 5678,
+  place: 'cbe',
+  pincode: 641015
+}
+db.Customers.aggregate([{$group:{_id:"place",total_sum:{$sum:"$amount"}}}])
+{
+  _id: 'place',
+  total_sum: 17978
+}
+Datamites
+
+
+cls ---> clear
